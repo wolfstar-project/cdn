@@ -15,7 +15,7 @@
 	},
 	"dependencies": {
 		"@vite-hub/blob": "^0.0.4",
-		"evlog": "^2.36.0",
+		"evlog": "^2.37.1",
 		"nitro": "^3.0.260415-beta"
 	},
 	"devDependencies": {
@@ -24,11 +24,11 @@
 		"husky": "^9.1.7",
 		"jiti": "^2.7.0",
 		"nano-staged": "^1.0.2",
-		"oxfmt": "^0.79.0",
-		"oxlint": "^1.94.0",
+		"oxfmt": "^0.80.0",
+		"oxlint": "^1.95.0",
 		"typescript": "^5.9.2",
-		"vite": "^8.3.8",
-		"wrangler": "^4.165.0"
+		"vite": "^8.4.0",
+		"wrangler": "^4.169.0"
 	},
 	"nano-staged": {
 		"*.{js,ts,mjs,cjs}": [
@@ -38,5 +38,5 @@
 			"pnpm oxfmt"
 		]
 	},
-	"packageManager": "pnpm@12.21.0"
+	"packageManager": "pnpm@12.24.0"
 }

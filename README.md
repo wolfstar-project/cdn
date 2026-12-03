@@ -252,11 +252,12 @@ Content-Length: 20480
   does not purge the edge cache, so a deleted proof stops being served within a
   day.
 - Errors: `401` wrong or missing token, `415` type, `411` no length, `413` too
-  large or empty, `503` uploads are off (no `UPLOAD_TOKEN`).
+  large or empty, `503` uploads are off (no `UPLOAD_TOKEN`, or one shorter than 32 characters).
 
 Set it up once:
 
 ```bash
+# At least 32 characters (uploads stay off below that); e.g. the output of `openssl rand -hex 32`
 pnpm exec wrangler secret put UPLOAD_TOKEN
 # Proofs are personal data: delete them after a while
 pnpm exec wrangler r2 bucket lifecycle add wolfstar-cdn proofs-expire proofs/ --expire-days 90

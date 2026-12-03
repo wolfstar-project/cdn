@@ -3,6 +3,7 @@ import { useLogger } from 'evlog/nitro/v3';
 import { defineHandler } from 'nitro';
 
 import { getCloudflareEnv } from '../utils/cloudflare';
+import { MIN_UPLOAD_TOKEN_LENGTH } from '../utils/constants';
 import { createErrorResponse } from '../utils/errors';
 import type { ProofUploadResponse } from '../utils/types';
 import { createProofKey, getProofExtension, isAllowedProofSize, isAuthorizedUpload, parseContentLength } from '../utils/upload';
@@ -15,8 +16,10 @@ export default defineHandler(async (event) => {
 	const log = useLogger(event);
 	const env = getCloudflareEnv(event);
 
-	// Without the secret there is nothing to compare with, so uploads are off rather than open
-	if (!env.UPLOAD_TOKEN) {
+	// Without the secret there is nothing to compare with, so uploads are off rather than open. A short one is as good as none:
+	// the rate limit is per IP, so it would not stop guesses from many addresses
+	if (!env.UPLOAD_TOKEN || env.UPLOAD_TOKEN.length < MIN_UPLOAD_TOKEN_LENGTH) {
+		if (env.UPLOAD_TOKEN) log.warn(`UPLOAD_TOKEN is shorter than ${MIN_UPLOAD_TOKEN_LENGTH} characters, so uploads are off`);
 		return createErrorResponse('UPLOAD_DISABLED', 'Uploads are not enabled', 503);
 	}
 

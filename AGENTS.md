@@ -126,7 +126,7 @@ export default defineHandler(async (event) => {
 
 - The token is a Worker secret (`wrangler secret put UPLOAD_TOKEN`), compared by hash without stopping at the first difference. Without it the route answers 503, never accepts anything
 - Types are the ones in `PROOF_CONTENT_TYPES` (no SVG: it can carry script), at most `MAX_PROOF_SIZE`; `Content-Length` is required and the bytes read are checked again
-- The key is `proofs/<128 random bits>.<ext>`, made by the Worker: nobody can guess a link, and an upload cannot replace another object. A proof is served by the catch-all route with `X-Robots-Tag: noindex, nofollow`
+- The key is `proofs/<128 random bits>.<ext>`, made by the Worker: nobody can guess a link, and an upload cannot replace another object. A proof is served by the catch-all route with `X-Robots-Tag: noindex, nofollow` and `Cache-Control: public, max-age=PROOF_CACHE_TTL` (one day, not the year of the other assets: deleting an R2 object does not purge `caches.default`, so the edge copy has to expire soon after the lifecycle rule runs)
 - Proofs are personal data: keep an R2 lifecycle rule on the `proofs/` prefix (see the README)
 
 ## Cache Patterns

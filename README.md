@@ -247,7 +247,10 @@ Content-Length: 20480
   `image/avif`, `video/mp4`, `video/webm`, `video/quicktime` (SVG is refused: it
   can carry script). At most 10 MiB, and `Content-Length` is required.
 - The key is random, so a link can only be known by who was given it. It is
-  served by the same route as the other assets, with `X-Robots-Tag: noindex`.
+  served by the same route as the other assets, with `X-Robots-Tag: noindex`
+  and a cache lifetime of one day instead of a year: deleting an object from R2
+  does not purge the edge cache, so a deleted proof stops being served within a
+  day.
 - Errors: `401` wrong or missing token, `415` type, `411` no length, `413` too
   large or empty, `503` uploads are off (no `UPLOAD_TOKEN`).
 

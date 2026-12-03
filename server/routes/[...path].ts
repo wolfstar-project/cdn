@@ -3,7 +3,7 @@ import { defineHandler } from 'nitro';
 
 import { fetchObject, parseTransformations } from '../utils/blob';
 import { getCloudflareEnv } from '../utils/cloudflare';
-import { PROOF_UPLOAD_PREFIX } from '../utils/constants';
+import { PROOF_CACHE_TTL, PROOF_UPLOAD_PREFIX } from '../utils/constants';
 import { createErrorResponse } from '../utils/errors';
 
 export default defineHandler(async (event) => {
@@ -37,8 +37,12 @@ export default defineHandler(async (event) => {
 			log.set({ blob: { error: true, status: response.status } });
 		}
 
-		// A proof is for who got its link, not for a search engine
-		if (objectKey.startsWith(`${PROOF_UPLOAD_PREFIX}/`)) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+		if (objectKey.startsWith(`${PROOF_UPLOAD_PREFIX}/`)) {
+			// A proof is for who got its link, not for a search engine
+			response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+			// Deleting the R2 object does not purge caches.default, so the edge copy must expire on its own soon after the lifecycle rule runs
+			if (response.ok) response.headers.set('Cache-Control', `public, max-age=${PROOF_CACHE_TTL}`);
+		}
 
 		return response;
 	} catch (error) {

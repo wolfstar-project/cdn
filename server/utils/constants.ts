@@ -16,6 +16,7 @@ export const DEFAULT_TRANSFORM_OPTIONS: Readonly<Partial<CfImageTransformOptions
 
 /** Where uploaded proofs live in the bucket. Their keys are random, so a link is only known to who was given it. */
 export const PROOF_UPLOAD_PREFIX = 'proofs';
+export const PROOF_CACHE_TTL = 86400; // 1 day (in seconds): a deleted proof must stop being served soon after the lifecycle rule removes it
 export const MAX_PROOF_SIZE = 10 * 1024 * 1024; // 10 MiB: what a bot uploads to a Discord server with no boost
 export const PROOF_KEY_BYTES = 16; // 128 bits of randomness in the key
 export const PROOF_CONTENT_TYPES: ReadonlyMap<string, string> = new Map([

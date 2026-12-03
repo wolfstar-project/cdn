@@ -25,6 +25,9 @@ export default defineHandler(async (event) => {
 		if (!isAllowedProofSize(body.byteLength)) {
 			return createErrorResponse('PAYLOAD_TOO_LARGE', 'The file is empty or larger than 10 MiB', 413);
 		}
+		if (body.byteLength !== type.declaredSize) {
+			return createErrorResponse('LENGTH_MISMATCH', 'The body is not as long as Content-Length says', 400);
+		}
 
 		const key = createProofKey(type.extension);
 		log.set({ upload: { key, contentType: type.contentType, size: body.byteLength } });

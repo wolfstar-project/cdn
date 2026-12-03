@@ -42,12 +42,13 @@ export function createProofKey(extension: string): string {
 }
 
 export type ProofType = { contentType: string; extension: string };
+export type ProofRequest = ProofType & { declaredSize: number };
 
 export function isUploadEnabled(token: string | undefined): token is string {
 	return token !== undefined && token.length >= MIN_UPLOAD_TOKEN_LENGTH;
 }
 
-export async function checkProofRequest(headers: Headers, token: string): Promise<Response | ProofType> {
+export async function checkProofRequest(headers: Headers, token: string): Promise<Response | ProofRequest> {
 	if (!(await isAuthorizedUpload(headers.get('authorization'), token))) {
 		return createErrorResponse('UNAUTHORIZED', 'A valid upload token is required', 401);
 	}
@@ -65,5 +66,5 @@ export async function checkProofRequest(headers: Headers, token: string): Promis
 		return createErrorResponse('PAYLOAD_TOO_LARGE', 'The file is empty or larger than 10 MiB', 413);
 	}
 
-	return type;
+	return { ...type, declaredSize };
 }

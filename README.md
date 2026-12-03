@@ -252,7 +252,7 @@ Content-Length: 20480
   does not purge the edge cache, so a deleted proof stops being served within a
   day.
 - Errors: `401` wrong or missing token, `415` type, `411` no length, `413` too
-  large or empty, `503` uploads are off (no `UPLOAD_TOKEN`, or one shorter than 32 characters).
+  large or empty, `400` body not as long as `Content-Length`, `503` uploads are off (no `UPLOAD_TOKEN`, or one shorter than 32 characters).
 
 Set it up once:
 

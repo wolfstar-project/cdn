@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local development. In production: `wrangler secret put UPLOAD_TOKEN`.
+UPLOAD_TOKEN=change-me

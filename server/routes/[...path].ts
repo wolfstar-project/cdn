@@ -3,6 +3,7 @@ import { defineHandler } from 'nitro';
 
 import { fetchObject, parseTransformations } from '../utils/blob';
 import { getCloudflareEnv } from '../utils/cloudflare';
+import { PROOF_UPLOAD_PREFIX } from '../utils/constants';
 import { createErrorResponse } from '../utils/errors';
 
 export default defineHandler(async (event) => {
@@ -35,6 +36,9 @@ export default defineHandler(async (event) => {
 		if (!response.ok) {
 			log.set({ blob: { error: true, status: response.status } });
 		}
+
+		// A proof is for who got its link, not for a search engine
+		if (objectKey.startsWith(`${PROOF_UPLOAD_PREFIX}/`)) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 
 		return response;
 	} catch (error) {

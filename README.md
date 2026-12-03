@@ -219,6 +219,49 @@ GET /avatars/user.png?w=256&h=256&fit=cover&f=webp&q=80
 > Range requests and image transformations are mutually exclusive. Combining
 > both returns `400`.
 
+### Upload a proof
+
+`POST /proofs` stores the image or video the WolfStar bot attaches to a
+moderation case, so that a link to it can be sent to the member. It is not open:
+the request needs the `UPLOAD_TOKEN` secret.
+
+```http
+POST /proofs
+Authorization: Bearer <UPLOAD_TOKEN>
+Content-Type: image/png
+Content-Length: 20480
+
+<the file>
+```
+
+```json
+{
+	"key": "proofs/0f3a…c9.png",
+	"url": "https://cdn.wolfstar.rocks/proofs/0f3a…c9.png",
+	"contentType": "image/png",
+	"size": 20480
+}
+```
+
+- Accepted types: `image/png`, `image/jpeg`, `image/gif`, `image/webp`,
+  `image/avif`, `video/mp4`, `video/webm`, `video/quicktime` (SVG is refused: it
+  can carry script). At most 10 MiB, and `Content-Length` is required.
+- The key is random, so a link can only be known by who was given it. It is
+  served by the same route as the other assets, with `X-Robots-Tag: noindex`.
+- Errors: `401` wrong or missing token, `415` type, `411` no length, `413` too
+  large or empty, `503` uploads are off (no `UPLOAD_TOKEN`).
+
+Set it up once:
+
+```bash
+pnpm exec wrangler secret put UPLOAD_TOKEN
+# Proofs are personal data: delete them after a while
+pnpm exec wrangler r2 bucket lifecycle add wolfstar-cdn proofs-expire proofs/ --expire-days 90
+```
+
+The uploads share the rate limit of the other requests (20 per 60 seconds per
+IP).
+
 ### Health check
 
 ```http

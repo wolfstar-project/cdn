@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "transactionId": "1796389113851211067-0",
+  "skills": {
+    "nitro": {
+      "source": {
+        "type": "remote",
+        "source": "github:antfu/skills/skills/nitro#commit:d02c48452d782231e4c32d7069cde731a4c7db42",
+        "commit_sha": "d02c48452d782231e4c32d7069cde731a4c7db42",
+        "skill_path": "skills/nitro"
+      },
+      "sourceStatus": {
+        "type": "verified",
+        "artifact_id": "sha256:922eaba6b83bc2a44e7f7e706fa0fed2be0fb917d32905258ad4de4060a2ddac",
+        "content_sha256": "922eaba6b83bc2a44e7f7e706fa0fed2be0fb917d32905258ad4de4060a2ddac",
+        "installed_sha256": "0f2031f4c1050789f041e55d4e0454798e22afedc74dc47a60ad6cb57b2ee84f",
+        "attestation_key_id": "skilld-production-2026-11"
+      },
+      "targets": [
+        {
+          "agent": "claude-code",
+          "mode": "copy"
+        },
+        {
+          "agent": "codex",
+          "mode": "copy"
+        },
+        {
+          "agent": "github-copilot",
+          "mode": "copy"
+        },
+        {
+          "agent": "amp",
+          "mode": "copy"
+        },
+        {
+          "agent": "zed",
+          "mode": "copy"
+        }
+      ]
+    }
+  }
+}

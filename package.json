@@ -16,13 +16,14 @@
 	"dependencies": {
 		"@vite-hub/blob": "^0.0.4",
 		"evlog": "^2.37.1",
-		"nitro": "^3.0.260415-beta"
+		"nitro": "^3.0.261103-rc"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "21.2.4",
 		"@commitlint/config-conventional": "21.2.4",
 		"husky": "^9.1.7",
 		"jiti": "^2.7.0",
+		"miniflare": "^4.20260730.0",
 		"nano-staged": "^1.0.2",
 		"oxfmt": "^0.80.0",
 		"oxlint": "^1.95.0",

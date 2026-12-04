@@ -18,12 +18,12 @@
 		"logs": {
 			"enabled": true,
 			"head_sampling_rate": 1,
-			"invocation_logs": true,
+			"invocation_logs": true
 		},
 		"traces": {
 			"enabled": true,
-			"head_sampling_rate": 1,
-		},
+			"head_sampling_rate": 1
+		}
 	},
 	/**
 	 * Smart Placement
@@ -42,7 +42,7 @@
 	 */
 	"vars": {
 		"ALLOWED_ORIGINS": "https://wolfstar.rocks,https://beta.wolfstar.rocks",
-		"R2_WORKER_URL": "worker-r2-cdn.redstar071.workers.dev",
+		"R2_WORKER_URL": "worker-r2-cdn.redstar071.workers.dev"
 	},
 	/**
 	 * Note: Use secrets to store sensitive data.
@@ -64,10 +64,10 @@
 			"namespace_id": "1002", // Replace with your Production Rate Limiting Namespace ID
 			"simple": {
 				"limit": 20,
-				"period": 60,
-			},
-		},
-	],
+				"period": 60
+			}
+		}
+	]
 	/**
 	 * Service Bindings (communicate between multiple Workers)
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings

@@ -14,6 +14,12 @@
 	"singleAttributePerLine": false,
 	"sortImports": true,
 	"sortPackageJson": true,
+	"overrides": [
+		{
+			"files": ["wrangler.jsonc"],
+			"options": { "trailingComma": "none" }
+		}
+	],
 	"ignorePatterns": [
 		"**/dist/**",
 		"**/.output/**",

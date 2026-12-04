@@ -16,10 +16,17 @@ interface HealthResponse {
 	region?: string;
 }
 
+interface ProofUploadResponse {
+	key: string;
+	url: string;
+	contentType: string;
+	size: number;
+}
+
 interface ErrorResponse {
 	error: string;
 	message: string;
 	timestamp: string;
 }
 
-export type { CfImageTransformOptions, HealthResponse, ErrorResponse, CfImageFit, CfImageFormat };
+export type { CfImageTransformOptions, HealthResponse, ProofUploadResponse, ErrorResponse, CfImageFit, CfImageFormat };

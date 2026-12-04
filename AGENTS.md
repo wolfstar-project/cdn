@@ -53,22 +53,25 @@ server/
     cache-writer.ts -- Cache-write plugin (MISS path, response hook)
   routes/
     health.get.ts  -- Health check endpoint
+    proofs.post.ts -- Authenticated upload of a moderation proof (`POST /proofs`, bot only)
     [...path].ts   -- Catch-all CDN route (R2 fetch, image transforms, range)
   utils/
     types.ts       -- Type definitions (CfImageTransformOptions, etc.)
     constants.ts   -- Constants (image extensions, dimension limits, cache TTL)
     errors.ts      -- Error response factory
     blob.ts        -- Blob/R2 utilities (fetch, transform, range, parse)
+    upload.ts      -- Proof upload helpers (token check, type and size, random key)
 ```
 
 ## Cloudflare Bindings
 
-| Binding           | Kind      | Description                                   |
-| ----------------- | --------- | --------------------------------------------- |
-| `wolfstar_cdn`    | R2Bucket  | Primary asset storage                         |
-| `RATE_LIMITER`    | RateLimit | 20 requests per 60 s per IP                   |
-| `ALLOWED_ORIGINS` | env var   | Comma-separated list of allowed origins       |
-| `R2_WORKER_URL`   | env var   | Base URL used when constructing fetch targets |
+| Binding           | Kind      | Description                                                                      |
+| ----------------- | --------- | -------------------------------------------------------------------------------- |
+| `wolfstar_cdn`    | R2Bucket  | Primary asset storage                                                            |
+| `RATE_LIMITER`    | RateLimit | 20 requests per 60 s per IP                                                      |
+| `ALLOWED_ORIGINS` | env var   | Comma-separated list of allowed origins                                          |
+| `R2_WORKER_URL`   | env var   | Base URL used when constructing fetch targets                                    |
+| `UPLOAD_TOKEN`    | secret    | Bearer token of `POST /proofs`; unset or under 32 characters = uploads off (503) |
 
 Access bindings via `event.req.runtime!.cloudflare!.env`. Always add the standard `// oxlint-disable-next-line typescript/no-non-null-assertion` comment above these accesses.
 
@@ -116,6 +119,15 @@ export default defineHandler(async (event) => {
 	}
 });
 ```
+
+## Proof Uploads
+
+`POST /proofs` is the only write route. The WolfStar bot sends the image or video of a moderation case as the raw body, with `Authorization: Bearer <UPLOAD_TOKEN>` and the file's `Content-Type`, and gets `{ key, url, contentType, size }` back.
+
+- The token is a Worker secret (`wrangler secret put UPLOAD_TOKEN`), compared by hash without stopping at the first difference. Without it, or with one shorter than `MIN_UPLOAD_TOKEN_LENGTH` (32), the route answers 503 and never accepts anything: the rate limit is per IP, so a guessable token would not hold against many addresses
+- Types are the ones in `PROOF_CONTENT_TYPES` (no SVG: it can carry script), at most `MAX_PROOF_SIZE`; `Content-Length` is required and the bytes read are checked again
+- The key is `proofs/<128 random bits>.<ext>`, made by the Worker: nobody can guess a link, and an upload cannot replace another object. A proof is served by the catch-all route with `X-Robots-Tag: noindex, nofollow` and `Cache-Control: public, max-age=PROOF_CACHE_TTL` (one day, not the year of the other assets: deleting an R2 object does not purge `caches.default`, so the edge copy has to expire soon after the lifecycle rule runs)
+- Proofs are personal data: keep an R2 lifecycle rule on the `proofs/` prefix (see the README)
 
 ## Cache Patterns
 

@@ -15,6 +15,15 @@
 	"compatibility_flags": ["enable_nodejs_fs_module"],
 	"observability": {
 		"enabled": true,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"invocation_logs": true,
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+		},
 	},
 	/**
 	 * Smart Placement

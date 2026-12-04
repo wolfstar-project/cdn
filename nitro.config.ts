@@ -6,6 +6,5 @@ export default defineNitroConfig({
 	compatibilityDate: '2025-09-13',
 	serverDir: './server',
 	modules: [evlog({ env: { service: 'wolfstar-cdn' } })],
-	imports: {},
 	errorHandler: './server/error',
 });

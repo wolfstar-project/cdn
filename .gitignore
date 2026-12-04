@@ -177,4 +177,7 @@ dist
 .output/
 .nitro/
 
+# skilld transaction lock
+.skills/.skilld-store-lock
+
 plans/

@@ -26,6 +26,9 @@
 		"**/node_modules/**",
 		"**/wrangler/**",
 		"**/.agents/skills/**",
+		"**/.claude/skills/**",
+		"**/.github/skills/**",
+		"**/.skills/**",
 		"skills-lock.json",
 		"worker-configuration.d.ts"
 	]

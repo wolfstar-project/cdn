@@ -77,6 +77,10 @@ Access bindings via `event.req.runtime!.cloudflare!.env`. Always add the standar
 
 ## Middleware Patterns
 
+- The installed Nitro skill's `references/core-rendering.md` summary incorrectly describes the server entry as a global handler.
+- `server.ts` handles unmatched requests only. Matched routes bypass it. Put authentication for all routes in `server/middleware/`.
+- Keep request logging in the evlog integration. Preserve skilld-managed files and hashes; this project correction takes precedence.
+- See [Nitro server entry](https://nitro.build/docs/server-entry) and [request lifecycle](https://nitro.build/docs/lifecycle).
 - Middleware files execute in alphabetical order: `01.cors` -> `02.rate-limiter` -> `03.cache`
 - Return a `Response` to short-circuit the chain; return `undefined` to continue to the next middleware
 - Never throw from middleware; always return an explicit `Response` for error cases

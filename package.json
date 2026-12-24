@@ -23,7 +23,7 @@
 		"@commitlint/config-conventional": "21.3.0",
 		"husky": "^9.1.7",
 		"jiti": "^2.7.0",
-		"miniflare": "^4.20260730.0",
+		"miniflare": "^5.20261217.1",
 		"nano-staged": "^1.0.2",
 		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0",

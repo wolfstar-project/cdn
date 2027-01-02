@@ -9,3 +9,6 @@ method = 'squash'
 title = 'pull_request_title'
 strip_html_comments = true
 include_coauthors = true
+
+[approve]
+auto_approve_usernames = ['renovate', 'wolfstar-automation']
